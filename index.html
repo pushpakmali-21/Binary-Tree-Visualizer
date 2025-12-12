@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binary Tree Visualizer</title>
+    <link rel="stylesheet" href="src/style.css">
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Binary Tree Visualizer</h1>
+            <p>Construct trees from traversal combinations</p>
+        </header>
+
+        <main>
+            <section class="controls-panel">
+                <div class="input-group">
+                    <label for="traversal-type">Traversal Combination</label>
+                    <div class="select-wrapper">
+                        <select id="traversal-type">
+                            <option value="in-pre">Inorder + Preorder</option>
+                            <option value="in-post">Inorder + Postorder</option>
+                            <option value="pre-post">Preorder + Postorder</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="input-1" id="label-1">Inorder Sequence</label>
+                    <input type="text" id="input-1" placeholder="e.g. 4 2 5 1 6 3 7">
+                </div>
+
+                <div class="input-group">
+                    <label for="input-2" id="label-2">Preorder Sequence</label>
+                    <input type="text" id="input-2" placeholder="e.g. 1 2 4 5 3 6 7">
+                </div>
+
+                <button id="generate-btn" class="primary-btn">Generate Tree</button>
+                <div id="error-msg" class="error-message"></div>
+            </section>
+
+            <section class="visualization-area">
+                <div class="canvas-container">
+                    <svg id="tree-canvas" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+                        <!-- Tree will be rendered here -->
+                        <g id="edges-layer"></g>
+                        <g id="nodes-layer"></g>
+                    </svg>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="src/tree-logic.js"></script>
+    <script src="src/renderer.js"></script>
+    <script src="src/main.js"></script>
+</body>
+
+</html>
